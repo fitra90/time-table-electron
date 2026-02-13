@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Time Reminder</title>
+  <link rel="stylesheet" href="style.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1 id="clock">00:00</h1>
+      <p id="date">Loading...</p>
+    </header>
+
+    <section id="current-task-section">
+      <h2>Current Task</h2>
+      <div id="current-task" class="task-card active-card">
+        <div class="task-time-display">
+          <span id="active-start">--:--</span>
+          <span class="separator">-</span>
+          <span id="active-end">--:--</span>
+        </div>
+        <div id="active-desc" class="task-name-large">No active task</div>
+      </div>
+    </section>
+
+    <section id="schedule-section">
+      <div class="section-header">
+        <h2>Schedule</h2>
+        <button id="add-btn" class="icon-btn">+</button>
+      </div>
+      <div id="task-list" class="task-list">
+        <!-- Tasks go here -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal for adding/editing -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content glass">
+      <h3 id="modal-title">Add Task</h3>
+      <div class="form-group">
+        <label>Start Time</label>
+        <input type="time" id="start-time">
+      </div>
+      <div class="form-group">
+        <label>End Time</label>
+        <input type="time" id="end-time">
+      </div>
+      <div class="form-group">
+        <label>Task</label>
+        <input type="text" id="task-desc" placeholder="What keeps you busy?">
+      </div>
+
+      <div class="form-group">
+        <label>Days</label>
+        <div class="day-selector">
+          <!-- Javascript generates these or we hardcode for simplicity -->
+          <input type="checkbox" id="day-0" class="day-checkbox" value="0" checked><label for="day-0"
+            class="day-label">S</label>
+          <input type="checkbox" id="day-1" class="day-checkbox" value="1" checked><label for="day-1"
+            class="day-label">M</label>
+          <input type="checkbox" id="day-2" class="day-checkbox" value="2" checked><label for="day-2"
+            class="day-label">T</label>
+          <input type="checkbox" id="day-3" class="day-checkbox" value="3" checked><label for="day-3"
+            class="day-label">W</label>
+          <input type="checkbox" id="day-4" class="day-checkbox" value="4" checked><label for="day-4"
+            class="day-label">T</label>
+          <input type="checkbox" id="day-5" class="day-checkbox" value="5" checked><label for="day-5"
+            class="day-label">F</label>
+          <input type="checkbox" id="day-6" class="day-checkbox" value="6" checked><label for="day-6"
+            class="day-label">S</label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="save-btn" class="primary-btn">Save</button>
+        <button id="delete-btn" class="danger-btn hidden">Delete</button>
+        <button id="cancel-btn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alarm Sound -->
+  <audio id="alarm-sound" src="mixkit-retro-game-emergency-alarm-1000.wav" preload="auto"></audio>
+
+  <script src="renderer.js"></script>
+</body>
+
+</html>
