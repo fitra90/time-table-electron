@@ -1,0 +1,25 @@
+Privacy Policy for Lovecatz' Time Reminder
+
+Last updated: February 13, 2026
+
+1. Introduction
+Time Reminder ("we", "our", or "us") respects your privacy. This Privacy Policy explains how we handle your information when you use our desktop application.
+
+2. Data Collection and Usage
+Time Reminder is a local desktop application. We do not collect, transmit, or store any personal data on external servers. All data entered into the application, including your tasks, schedules, and preferences, is stored locally on your device in your user configuration folder.
+
+3. Local Storage
+The application stores your task data in a local JSON file (tasks.json) on your computer. This file is accessible only by you and the application on your local machine.
+
+4. Third-Party Services
+This application does not use any third-party analytics, tracking, or advertising services.
+
+5. Data Security
+Since all data is stored locally on your device, the security of your data depends on the security of your computer. We recommend keeping your operating system updated and using appropriate security measures.
+
+6. Changes to This Policy
+We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page or within the application.
+
+7. Contact Us
+If you have any questions about this Privacy Policy, please contact us at:
+[Your Contact Information]
