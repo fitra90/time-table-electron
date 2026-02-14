@@ -10,6 +10,7 @@
 
 <body>
   <div class="container">
+    <button id="settings-btn" class="settings-btn-top">⚙️</button>
     <header>
       <h1 id="clock">00:00</h1>
       <p id="date">Loading...</p>
@@ -86,6 +87,21 @@
 
   <!-- Alarm Sound -->
   <audio id="alarm-sound" src="mixkit-retro-game-emergency-alarm-1000.wav" preload="auto"></audio>
+
+  <!-- Modal for Settings -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-content glass">
+      <h3>Settings</h3>
+      <div class="settings-row">
+        <label for="startup-toggle">Run at Windows Startup</label>
+        <input type="checkbox" id="startup-toggle">
+      </div>
+      <div class="modal-actions">
+        <button id="save-settings-btn" class="primary-btn">Save</button>
+        <button id="cancel-settings-btn" class="secondary-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
 
   <script src="renderer.js"></script>
 </body>

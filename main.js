@@ -14,6 +14,54 @@ let checkInterval
 // Path to store tasks.json
 const userDataPath = app.getPath('userData')
 const tasksFilePath = path.join(userDataPath, 'tasks.json')
+const settingsFilePath = path.join(userDataPath, 'settings.json')
+
+// Helper function to read settings
+const getSettings = () => {
+  try {
+    if (fs.existsSync(settingsFilePath)) {
+      return JSON.parse(fs.readFileSync(settingsFilePath, 'utf-8'))
+    }
+    return { startupAsked: false, runAtStartup: false }
+  } catch (error) {
+    return { startupAsked: false, runAtStartup: false }
+  }
+}
+
+// Helper function to save settings
+const saveSettings = (settings) => {
+  try {
+    fs.writeFileSync(settingsFilePath, JSON.stringify(settings, null, 2))
+
+    // Fix: usage of correct path validation
+    let executablePath = process.execPath
+    if (!app.isPackaged) {
+      // Try to find the built executable in dist folders
+      const possiblePaths = [
+        path.join(__dirname, 'dist_v2', 'win-unpacked', 'Time Reminder.exe'),
+        path.join(__dirname, 'dist', 'win-unpacked', 'Time Reminder.exe')
+      ]
+
+      for (const p of possiblePaths) {
+        if (fs.existsSync(p)) {
+          executablePath = p
+          break
+        }
+      }
+    }
+
+    // Apply startup setting
+    app.setLoginItemSettings({
+      openAtLogin: settings.runAtStartup,
+      path: executablePath,
+      args: [] // Ensure no development args are passed
+    })
+    return true
+  } catch (error) {
+    console.error("Error saving settings:", error)
+    return false
+  }
+}
 
 // Helper function to read tasks
 const getTasks = () => {
@@ -129,6 +177,11 @@ app.whenReady().then(() => {
   // IPC Handlers
   ipcMain.handle('get-tasks', () => getTasks())
   ipcMain.handle('save-tasks', (event, tasks) => saveTasks(tasks))
+  ipcMain.handle('get-settings', () => getSettings())
+  ipcMain.handle('save-settings', (event, settings) => saveSettings(settings))
+
+  // Re-apply settings on startup to ensure correct executable path is registered
+  saveSettings(getSettings())
 
   // Create Tray
   const iconPath = path.join(__dirname, 'clock.png')

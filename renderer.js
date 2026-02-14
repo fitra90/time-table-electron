@@ -22,6 +22,15 @@ const addBtn = document.getElementById('add-btn');
 let tasks = [];
 let editingTaskId = null;
 
+// Settings elements
+const settingsBtn = document.getElementById('settings-btn');
+const settingsModal = document.getElementById('settings-modal');
+const startupToggle = document.getElementById('startup-toggle');
+const saveSettingsBtn = document.getElementById('save-settings-btn');
+const cancelSettingsBtn = document.getElementById('cancel-settings-btn');
+
+let currentSettings = { startupAsked: false, runAtStartup: false };
+
 // Initial Load
 async function init() {
     tasks = await window.electronAPI.getTasks();
@@ -33,7 +42,19 @@ async function init() {
     window.electronAPI.onPlayAlarm(() => {
         playAlarm();
     });
+
+    // Load Settings
+    currentSettings = await window.electronAPI.getSettings();
+    if (!currentSettings.startupAsked) {
+        // Ask for startup permission
+        const userWantsStartup = confirm("Do you want Time Reminder to start automatically with Windows?");
+        currentSettings.runAtStartup = userWantsStartup;
+        currentSettings.startupAsked = true;
+        await window.electronAPI.saveSettings(currentSettings);
+    }
 }
+
+
 
 function playAlarm() {
     alarmAudio.currentTime = 0;
@@ -100,10 +121,10 @@ function renderTasks() {
         }
 
         item.innerHTML = `
-            <div style="width: 100%;">
-                <div style="display:flex; justify-content:space-between;">
+            <div class="task-content">
+                <div class="task-header">
                     <span class="task-times">${task.start} - ${task.end}</span>
-                    <span style="font-size: 0.8em; color: var(--text-secondary);">${daysText}</span>
+                    <span style="font-size: 0.8em; color: var(--text-secondary); white-space: nowrap;">${daysText}</span>
                 </div>
                 <div class="task-name">${task.task}</div>
             </div>
@@ -220,6 +241,26 @@ deleteBtn.addEventListener('click', deleteTask);
 // Close modal when clicking outside
 modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
+});
+
+// Settings Modal Handling
+settingsBtn.addEventListener('click', () => {
+    startupToggle.checked = currentSettings.runAtStartup;
+    settingsModal.classList.remove('hidden');
+});
+
+cancelSettingsBtn.addEventListener('click', () => {
+    settingsModal.classList.add('hidden');
+});
+
+saveSettingsBtn.addEventListener('click', async () => {
+    currentSettings.runAtStartup = startupToggle.checked;
+    await window.electronAPI.saveSettings(currentSettings);
+    settingsModal.classList.add('hidden');
+});
+
+settingsModal.addEventListener('click', (e) => {
+    if (e.target === settingsModal) settingsModal.classList.add('hidden');
 });
 
 init();

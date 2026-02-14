@@ -5,5 +5,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getTasks: () => ipcRenderer.invoke('get-tasks'),
     onTimeUpdate: (callback) => ipcRenderer.on('time-update', callback),
     onTaskChange: (callback) => ipcRenderer.on('task-change', callback),
-    onPlayAlarm: (callback) => ipcRenderer.on('play-alarm', callback)
+    onPlayAlarm: (callback) => ipcRenderer.on('play-alarm', callback),
+    getSettings: () => ipcRenderer.invoke('get-settings'),
+    saveSettings: (settings) => ipcRenderer.invoke('save-settings', settings)
 })

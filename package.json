@@ -23,6 +23,7 @@
       "oneClick": false,
       "perMachine": true
     },
+    "asar": true,
     "appx": {
       "applicationId": "TimeReminderApp",
       "identityName": "TimeReminderApp",
@@ -30,7 +31,7 @@
       "publisherDisplayName": "Time Reminder Team"
     },
     "directories": {
-      "output": "dist"
+      "output": "dist_v2"
     }
   },
   "license": "ISC",
