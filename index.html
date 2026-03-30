@@ -44,15 +44,15 @@
     <div class="modal-content glass">
       <h3 id="modal-title">Add Task</h3>
       <div class="form-group">
-        <label>Start Time</label>
+        <label for="start-time">Start Time</label>
         <input type="time" id="start-time">
       </div>
       <div class="form-group">
-        <label>End Time</label>
+        <label for="end-time">End Time</label>
         <input type="time" id="end-time">
       </div>
       <div class="form-group">
-        <label>Task</label>
+        <label for="task-desc">Task</label>
         <input type="text" id="task-desc" placeholder="What keeps you busy?">
       </div>
 
@@ -86,7 +86,17 @@
   </div>
 
   <!-- Alarm Sound -->
-  <audio id="alarm-sound" src="mixkit-retro-game-emergency-alarm-1000.wav" preload="auto"></audio>
+  <audio id="alarm-sound" src="mixkit-retro-game-emergency-alarm-1000.wav" preload="auto" style="display: none;"></audio>
+
+  <!-- Modal for Active Alarm -->
+  <div id="alarm-modal" class="modal hidden" style="z-index: 9999; background: rgba(0,0,0,0.85);">
+    <div class="modal-content glass" style="text-align: center; padding: 50px 30px; border: 2px solid var(--accent); box-shadow: 0 0 30px rgba(88, 166, 255, 0.4);">
+      <h2 style="color: var(--accent); font-size: 2.5rem; margin-bottom: 10px;">⏰ Time Shift!</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 20px;">It's time for:</p>
+      <h3 id="alarm-modal-task-name" style="font-size: 2rem; margin-bottom: 40px;">Task Name Here</h3>
+      <button id="modal-stop-alarm-btn" class="danger-btn" style="padding: 15px 40px; font-size: 1.5rem; border-radius: 30px;">Stop Alarm</button>
+    </div>
+  </div>
 
   <!-- Modal for Settings -->
   <div id="settings-modal" class="modal hidden">

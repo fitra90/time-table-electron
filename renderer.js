@@ -6,6 +6,10 @@ const activeEndEl = document.getElementById('active-end');
 const activeDescEl = document.getElementById('active-desc');
 const activeCardEl = document.querySelector('.active-card');
 
+const alarmModal = document.getElementById('alarm-modal');
+const alarmModalTaskName = document.getElementById('alarm-modal-task-name');
+const modalStopAlarmBtn = document.getElementById('modal-stop-alarm-btn');
+
 const modal = document.getElementById('modal');
 const modalTitle = document.getElementById('modal-title');
 const startTimeInput = document.getElementById('start-time');
@@ -39,8 +43,8 @@ async function init() {
     updateClock();
     setInterval(updateClock, 1000);
 
-    window.electronAPI.onPlayAlarm(() => {
-        playAlarm();
+    window.electronAPI.onPlayAlarm((taskName) => {
+        playAlarm(taskName);
     });
 
     // Load Settings
@@ -56,9 +60,22 @@ async function init() {
 
 
 
-function playAlarm() {
+function playAlarm(taskName) {
     alarmAudio.currentTime = 0;
     alarmAudio.play().catch(e => console.log("Audio play failed (user interaction needed?):", e));
+    
+    if (taskName) {
+        alarmModalTaskName.textContent = taskName;
+    } else {
+        alarmModalTaskName.textContent = 'Active Task';
+    }
+    alarmModal.classList.remove('hidden');
+}
+
+function stopAlarm() {
+    alarmAudio.pause();
+    alarmAudio.currentTime = 0;
+    alarmModal.classList.add('hidden');
 }
 
 // Clock & Active Task Update
@@ -237,6 +254,11 @@ addBtn.addEventListener('click', openAddModal);
 cancelBtn.addEventListener('click', closeModal);
 saveBtn.addEventListener('click', saveTask);
 deleteBtn.addEventListener('click', deleteTask);
+modalStopAlarmBtn.addEventListener('click', stopAlarm);
+
+alarmAudio.addEventListener('ended', () => {
+    alarmModal.classList.add('hidden');
+});
 
 // Close modal when clicking outside
 modal.addEventListener('click', (e) => {

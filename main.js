@@ -169,7 +169,7 @@ const showNotification = (taskName) => {
     mainWindow.show()
     mainWindow.focus()
     // Send alarm to renderer
-    mainWindow.webContents.send('play-alarm')
+    mainWindow.webContents.send('play-alarm', taskName)
   }
 }
 
